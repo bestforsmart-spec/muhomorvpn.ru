@@ -5,7 +5,6 @@
 ## Начать
 
 - [Telegram-бот @muhomorvpn_bot](https://t.me/muhomorvpn_bot?start=w_mv_llms): пробная неделя, оплата, настройка устройств, срок доступа и поддержка.
-- [Канал Muhomor VPN](https://t.me/s/muhomorvpn): статус серверов, актуальный адрес сайта и инструкции.
 
 ## Тарифы и условия
 
