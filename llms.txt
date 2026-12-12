@@ -1,6 +1,6 @@
 # Muhomor VPN
 
-> Muhomor VPN (Мухомор VPN) — VPN-сервис с подключением по протоколам WireGuard и VLESS: приложение Happ на Android, Windows, macOS, Linux, Android TV и Apple TV, OneXray на iPhone и iPad, официальное приложение WireGuard на всех платформах и встроенный WireGuard-клиент роутеров Keenetic, MikroTik, ASUS и OpenWrt. На одном доступе — до 5 устройств и роутер; пробный период — неделя бесплатно без карты (нужен только e-mail), дальше 30 дней — 320 ₽, 60 дней — 610 ₽, 90 дней — 899 ₽, год — 3000 ₽ разовой оплатой по СБП или картой «Мир», без подписки и автопродления. Всё делается в Telegram-боте @muhomorvpn_bot — пробный период, оплата, настройка устройств («⚙️ Настроить подключение», «📱 Мои устройства»), срок доступа («📊 Мой доступ») и поддержка: https://t.me/muhomorvpn_bot?start=w_mv_llms
+> Muhomor VPN (Мухомор VPN) поддерживает Happ, OneXray и WireGuard. Пробный период длится 7 дней без карты. На одном доступе до 5 устройств и роутер. По умолчанию оплата разовая. Для автопродления требуется отдельное согласие. Условия приведены в публичной оферте на сайте. Доступ и поддержка в Telegram-боте https://t.me/muhomorvpn_bot?start=w_mv_llms
 
 ## Начать
 
@@ -8,18 +8,19 @@
 
 ## Тарифы и условия
 
-- [Главная](https://muhomorvpn.ru/): о сервисе, тарифы и частые вопросы.
-- [Бесплатный пробный VPN на неделю без карты](https://muhomorvpn.ru/vpn/besplatnyy-probnyy-vpn): Пробный VPN на неделю бесплатно в Telegram-боте: нужен только e-mail, без карты и автосписаний. Полный функционал, до 5 устройств; после теста — разовая оплата от 320 ₽.
-- [VPN без подписки и автосписаний: разовая оплата](https://muhomorvpn.ru/vpn/vpn-bez-podpiski): VPN без подписки и автопродления: разовая оплата за 30, 60 или 90 дней — 320, 610 и 899 ₽. Карта не сохраняется, ничего не списывается. Как выбрать срок.
-- [Купить подписку VPN без автопродления](https://muhomorvpn.ru/vpn/kupit-podpisku-vpn): Подписка VPN на 30, 60 или 90 дней: 320, 610 и 899 ₽ разовой оплатой картой или через СБП. Happ и WireGuard, до 5 устройств, доступ в Telegram-боте за минуту.
-- [Пробная подписка Happ на неделю без карты](https://muhomorvpn.ru/vpn/probnaya-podpiska-happ): Пробный VPN для Happ: неделя без карты в Telegram-боте, нужен только e-mail. Одна подписка до 5 устройств; дальше 320 ₽ за 30 дней по СБП или «Мир».
-- [Купить VPN для Happ: подписка на 30, 60 или 90 дней](https://muhomorvpn.ru/vpn/kupit-vpn-happ): VPN для Happ: подписка на 30 дней за 320 ₽, 60 — за 610 ₽, 90 — за 899 ₽. Доступ в Telegram-боте за минуту, профиль добавляется одной кнопкой, до 5 устройств.
+- [Условия разовой оплаты и продления](https://muhomorvpn.ru/oferta#autopay)
+- [Главная](https://muhomorvpn.ru/) — Пробный доступ на 7 дней в Telegram-боте. Подключите до 5 устройств и роутер через Happ, OneXray или WireGuard. После пробного периода 30 дней стоят 320 ₽.
+- [Бесплатный пробный VPN на неделю без карты](https://muhomorvpn.ru/vpn/besplatnyy-probnyy-vpn) — Как оформить пробную неделю в Telegram-боте по электронной почте, добавить устройства и проверить подключение. После пробного срока можно оплатить доступ отдельно.
+- [VPN без подписки и автосписаний: разовая оплата](https://muhomorvpn.ru/vpn/vpn-bez-podpiski) — Как выбрать разовую оплату на 30, 60 или 90 дней, проверить срок доступа в боте и продлить его вручную. Когда нужно согласие на автопродление.
+- [Купить подписку VPN без автопродления](https://muhomorvpn.ru/vpn/kupit-podpisku-vpn) — Сроки и цены доступа для Happ и WireGuard. Как проверить VPN до покупки, выбрать разовую оплату и добавить устройства через Telegram-бота.
+- [Пробная подписка Happ на неделю без карты](https://muhomorvpn.ru/vpn/probnaya-podpiska-happ) — Как получить пробный доступ в Telegram-боте, добавить профиль Happ на свои устройства и проверить соединение. После пробной недели 30 дней стоят 320 ₽.
+- [Купить VPN для Happ: подписка на 30, 60 или 90 дней](https://muhomorvpn.ru/vpn/kupit-vpn-happ) — Как выбрать срок доступа, получить ссылку в Telegram-боте и добавить профиль в Happ на телефон, компьютер или телевизор. Пробная неделя без карты.
 - [Купить VPN для роутера: готовый конфиг WireGuard](https://muhomorvpn.ru/vpn/kupit-vpn-dlya-routera): VPN для роутера Keenetic, ASUS, MikroTik и OpenWrt: готовый конфиг WireGuard за 320 ₽ на 30 дней. Свой сервер и белый IP не нужны, импорт файла — за 5 минут.
 - [VPN с оплатой картой МИР и СБП в рублях](https://muhomorvpn.ru/vpn/vpn-s-oplatoy-kartoy-mir-i-sbp): VPN с оплатой картой МИР или через СБП в рублях: как проходит платёж через Robokassa, безопасность данных карты и что делать, если доступ после оплаты не появился.
 
 ## Приложения и настройка
 
-- [Скачать Happ и WireGuard](https://muhomorvpn.ru/downloads/wireguard/): официальные ссылки на Happ, OneXray, WireGuard и AmneziaVPN.
+- [Скачать Happ и WireGuard](https://muhomorvpn.ru/downloads/wireguard/) — Ссылки на приложения для iPhone, Android, Windows, macOS и телевизора. Как добавить профиль в Happ или OneXray и импортировать файл в WireGuard.
 - [Happ: что это за приложение и как им пользоваться](https://muhomorvpn.ru/vpn/happ-chto-eto)
 - [Как скачать Happ на iPhone, Android, Windows, Mac, Linux и телевизор](https://muhomorvpn.ru/vpn/skachat-happ)
 - [Happ на iPhone и iPad: подключение через OneXray](https://muhomorvpn.ru/vpn/nastroit-happ-na-iphone)
@@ -37,7 +38,14 @@
 
 ## Справочник
 
-- [Справочник VPN и WireGuard](https://muhomorvpn.ru/vpn): все 75 статей — инструкции, устройства, технологии, безопасность, тарифы.
+- [Файл .conf, ссылка или QR-код — выбрать инструкцию для устройства](https://muhomorvpn.ru/vpn#format)
+
+- [Где взять файл .conf для Keenetic](https://muhomorvpn.ru/vpn/gotovyy-konfig-wireguard-dlya-keenetic)
+- [Сколько стоит доступ к WireGuard и что входит в тариф](https://muhomorvpn.ru/vpn/kupit-wireguard-vpn)
+- [Как распределить устройства в семье и заменить телефон](https://muhomorvpn.ru/vpn/vpn-na-neskolko-ustroystv)
+- [Как оплатить доступ и выбрать приложение на iPhone](https://muhomorvpn.ru/vpn/vpn-dlya-iphone-s-oplatoy-rossiyskoy-kartoy)
+
+- [Справочник VPN и WireGuard](https://muhomorvpn.ru/vpn) — Выберите устройство, скачайте приложение и настройте подключение. В справочнике есть инструкции для телефона, компьютера, телевизора и роутера, а также разбор ошибок.
 - [Что такое WireGuard и как он работает](https://muhomorvpn.ru/vpn/chto-takoe-wireguard)
 - [VLESS: что это за протокол и чем он отличается от WireGuard](https://muhomorvpn.ru/vpn/vless-chto-eto)
 - [Законно ли использовать VPN в России: что говорит закон](https://muhomorvpn.ru/vpn/vpn-i-zakon-v-rossii)

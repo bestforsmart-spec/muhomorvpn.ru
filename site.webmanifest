@@ -1,7 +1,7 @@
 {
   "name": "Muhomor VPN",
   "short_name": "Muhomor VPN",
-  "description": "Быстрый WireGuard VPN: 3 дня бесплатно, без подписки",
+  "description": "Muhomor VPN для Happ, OneXray и WireGuard. Пробная неделя без карты.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f7f8f6",
