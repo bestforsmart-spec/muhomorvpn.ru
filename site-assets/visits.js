@@ -24,6 +24,14 @@
         if (['http:', 'https:'].includes(ref.protocol)) event.set('ref', ref.hostname);
       } catch {}
     }
+    // Нейросети с меткой utm_source, но без реферера: Matomo узнаёт их по адресу сервиса.
+    const assistant = [
+      [/^(www\.)?perplexity(\.ai)?$/, 'www.perplexity.ai'], [/^claude(\.ai)?$/, 'claude.ai'],
+      [/^gemini(\.google\.com)?$/, 'gemini.google.com'], [/^copilot(\.microsoft\.com)?$/, 'copilot.microsoft.com'],
+      [/^(chat\.)?deepseek(\.com)?$/, 'chat.deepseek.com'], [/^grok(\.com)?$/, 'grok.com'],
+      [/^(chat\.)?mistral(\.ai)?$/, 'chat.mistral.ai'], [/^(chat\.)?qwen(\.ai)?$/, 'chat.qwen.ai']
+    ].find(([mark]) => mark.test(source));
+    if (assistant) event.set('ref', assistant[1]);
     fetch('/_m/e', {method: 'POST', body: event, mode: 'same-origin',
       credentials: 'omit', referrerPolicy: 'origin', keepalive: true}).catch(() => {});
   }
