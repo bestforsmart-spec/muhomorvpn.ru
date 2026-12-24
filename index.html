@@ -346,6 +346,25 @@
     @media(max-width:370px){.sm-grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.sm a.sm-g,.sm-faq summary:after{transition:none}}
   </style>
+<style>
+.mail-cta{display:block;margin:12px auto 0;padding:6px 12px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;opacity:.8;cursor:pointer}
+.mail-cta:hover{opacity:1}
+@media(max-width:760px){.mail-cta{order:4}}
+.mt-dialog{width:min(440px,calc(100% - 32px));padding:28px 24px 22px;border:0;border-radius:24px;background:#fff;color:#202321;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.mt-dialog::backdrop{background:rgba(20,22,21,.55)}
+.mt-dialog h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+.mt-dialog p{margin:0 0 14px;font-size:15px;line-height:1.45}
+.mt-dialog label{display:block;margin:0 0 6px;font-size:14px;font-weight:700}
+.mt-dialog input{box-sizing:border-box;width:100%;min-height:52px;padding:0 16px;border:1px solid #cfd3cf;border-radius:14px;background:#fff;color:#202321;font:inherit;font-size:17px;box-shadow:none}
+.mt-dialog input:focus{outline:2px solid #7ccf3a;border-color:#7ccf3a}
+.mt-submit{width:100%;min-height:54px;margin-top:14px;border:1px solid #c8ff89;border-radius:999px;background:var(--lime,#c8ff89);color:#202321;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.mt-submit:disabled{opacity:.6;cursor:wait}
+.mt-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:28px;line-height:1;color:#6b706c;cursor:pointer}
+.mt-status{min-height:1.4em;margin:12px 0 0!important;font-size:14px!important}
+.mt-status.err{color:#b42318}.mt-status.ok{color:#1e7a3c}
+.mt-legal{margin:12px 0 0!important;font-size:12px!important;color:#6b706c}
+.mt-legal a,.mt-status a{color:inherit}
+</style>
 <script defer src="/site-assets/visits.js" data-page="/"></script>
   <style>.sm h2,.sm-more-links a{overflow-wrap:anywhere}.sm-more-links{color:#b4bab5}.sm-more-links a{display:inline-flex;align-items:center;min-height:32px}</style>
 </head>
@@ -392,6 +411,7 @@
     </div>
     <p class="support-line">По умолчанию платёж разовый.</p>
     <a class="main-cta" id="trial-cta" href="https://t.me/muhomorvpn_bot?start=w_mv"><span class="gift" aria-hidden="true">🎁</span><span>Неделя бесплатно в боте</span></a>
+    <button class="mail-cta" type="button" data-mail-trial aria-haspopup="dialog" aria-controls="mt-dialog">или 3 дня бесплатно по e-mail</button>
     <div class="tg-links" aria-label="Мы в Telegram"><a href="https://t.me/muhomorvpn_bot?start=w_mv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path d="M5.6 11.6l11.4-4.4c.5-.2 1 .1.8.9l-1.9 9.1c-.1.7-.6.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2 0-.3-.3-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span>Бот в Telegram</span></a></div>
   </main>
   <footer class="site-footer"><nav aria-label="Разделы"><a href="https://t.me/muhomorvpn_bot?start=w_mv">Мой доступ</a><a href="/nastroika">Настройка</a><a href="/vpn">Справочник</a><a href="/downloads/wireguard/" target="_blank" rel="noopener">Скачать приложения</a><a href="https://t.me/muhomorvpn_bot?start=w_mv" target="_blank" rel="noopener">Telegram-бот</a><a href="/oferta" target="_blank">Публичная оферта</a><a href="/privacy" target="_blank">Политика конфиденциальности</a><a href="/soglasie" target="_blank">Согласие на обработку данных</a><a href="/soglashenie" target="_blank">Пользовательское соглашение</a></nav></footer>
@@ -511,6 +531,50 @@
     else if(ghost){ghost.remove();ghost=null;}}
   new MutationObserver(sync).observe(stage,{attributes:true,subtree:true,attributeFilter:['class']});
   if(mq.addEventListener)mq.addEventListener('change',sync);
+})();
+</script>
+<dialog class="mt-dialog" id="mt-dialog" aria-labelledby="mt-title">
+  <button class="mt-close" type="button" data-mt-close aria-label="Закрыть">×</button>
+  <h2 id="mt-title">3 дня бесплатно</h2>
+  <p>Укажите e-mail — пришлём ссылку доступа для Happ или WireGuard. Без карты и автосписаний. Неделю целиком дают в <a href="https://t.me/muhomorvpn_bot?start=w_mv" target="_blank" rel="noopener">Telegram-боте</a>.</p>
+  <form id="mt-form" novalidate>
+    <label for="mt-email">E-mail для доступа</label>
+    <input id="mt-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required maxlength="254">
+    <button class="mt-submit" id="mt-submit" type="submit">Получить доступ</button>
+    <p class="mt-status" id="mt-status" role="status" aria-live="polite"></p>
+    <p class="mt-legal">Нажимая кнопку, вы принимаете <a href="/oferta">оферту</a> и даёте <a href="/soglasie">согласие на обработку персональных данных</a>.</p>
+  </form>
+</dialog>
+<script>
+(function(){
+var API="/_m/trial",TAG="email_mv",PFX="mv_",BOT="https://t.me/muhomorvpn_bot?start=w_mv";
+var dlg=document.getElementById('mt-dialog'),form=document.getElementById('mt-form'),
+    em=document.getElementById('mt-email'),btn=document.getElementById('mt-submit'),st=document.getElementById('mt-status');
+if(!dlg||!form)return;
+function open(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(function(){em.focus()},50)}
+function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+document.querySelectorAll('[data-mail-trial]').forEach(function(b){b.addEventListener('click',open)});
+dlg.querySelector('[data-mt-close]').addEventListener('click',close);
+dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+if(/^#(?:email|trial|purchaseForm)$/.test(location.hash))open();
+function say(t,c,link){st.className='mt-status'+(c?' '+c:'');st.textContent=t;if(link){var a=document.createElement('a');a.href=BOT;a.target='_blank';a.rel='noopener';a.textContent=link;st.appendChild(document.createTextNode(' '));st.appendChild(a)}}
+form.addEventListener('submit',function(e){
+  e.preventDefault();if(btn.disabled)return;
+  var email=em.value.trim();
+  if(!email||!em.checkValidity()){say('Укажите корректный e-mail','err');em.focus();return}
+  var q=new URLSearchParams(location.search);
+  var src='';try{var o=JSON.parse(localStorage.getItem('w_src'));if(o&&/^[a-z0-9_]{1,30}$/.test(o.s)&&Date.now()-o.t<864e5)src=PFX+o.s}catch(x){}
+  var tracking={landing_url:location.href,referrer:document.referrer||'',utm_source:src||q.get('utm_source')||TAG,utm_medium:q.get('utm_medium')||'vitrina',utm_campaign:q.get('utm_campaign')||TAG,utm_content:q.get('utm_content')||'',utm_term:q.get('utm_term')||''};
+  btn.disabled=true;var old=btn.textContent;btn.textContent='Активируем доступ…';say('Готовим доступ, это пара секунд','');
+  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,tracking:tracking})})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok){var x=new Error(d.error||(r.status===429?'Слишком много попыток, попробуйте через минуту':'Не удалось активировать доступ'));x.expired=!!d.expired;throw x}return d})})
+  .then(function(d){
+    var u=d&&d.accessUrl;
+    if(u&&/^https:\/\//.test(u)){say('Готово! Открываем страницу настройки. Письмо со ссылкой тоже отправили — если нет, проверьте «Спам».','ok');setTimeout(function(){location.href=u.replace(/\/+$/,'')+'/setup'},1400)}
+    else{say('Готово! Ссылка доступа отправлена на e-mail. Если письма нет — проверьте «Спам».','ok');btn.disabled=false;btn.textContent=old}
+  })
+  .catch(function(err){say(err instanceof TypeError?'Нет связи с сервисом доступа. Попробуйте ещё раз или получите доступ в боте:':(err.message||'Не удалось активировать доступ'),'err',err.expired?'Оплатить в боте':'Получить в боте');btn.disabled=false;btn.textContent=old});
+});
 })();
 </script>
 <script>

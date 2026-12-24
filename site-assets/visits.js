@@ -24,7 +24,7 @@
         if (['http:', 'https:'].includes(ref.protocol)) event.set('ref', ref.hostname);
       } catch {}
     }
-    // Нейросети с меткой utm_source, но без реферера: Matomo узнаёт их по адресу сервиса.
+    // Нейросети с меткой utm_source, но без реферера: счётчик узнаёт их по адресу сервиса.
     const assistant = [
       [/^(www\.)?perplexity(\.ai)?$/, 'www.perplexity.ai'], [/^claude(\.ai)?$/, 'claude.ai'],
       [/^gemini(\.google\.com)?$/, 'gemini.google.com'], [/^copilot(\.microsoft\.com)?$/, 'copilot.microsoft.com'],

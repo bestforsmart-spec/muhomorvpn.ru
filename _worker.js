@@ -90,6 +90,8 @@ const PAGES = {
   "/vpn/wireguard-vs-openvpn": "WireGuard или OpenVPN: что лучше — сравнение VPN-протоколов — Muhomor VPN",
   "/vpn/zashchishchennyy-korporativnyy-dostup": "Защищённый удалённый доступ к корпоративной сети на WireGuard — Muhomor VPN"
 };
+// 21.12.2026: пробник по e-mail с главной → vpn-api
+const TRIAL_UPSTREAM = "https://api.muhomorvpn.ru/site/api/trial";
 
 function response(status) {
   return new Response(null, {status, headers: {'Cache-Control': 'no-store'}});
@@ -107,9 +109,35 @@ async function readEvent(request) {
   return new URLSearchParams(new TextDecoder().decode(bytes.subarray(0, length)));
 }
 
+function json(status, body) {
+  return new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}});
+}
+
+async function trial(request, url) {
+  if (url.origin !== ORIGIN) return json(404, {error: 'Не найдено'});
+  if (request.method !== 'POST') return json(405, {error: 'Метод не поддерживается'});
+  if (request.headers.get('Origin') !== ORIGIN) return json(403, {error: 'Запрос не с сайта'});
+  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json(415, {error: 'Нужен JSON'});
+  const body = await request.text();
+  if (body.length > 4096) return json(413, {error: 'Слишком большой запрос'});
+  try {
+    const r = await fetch(TRIAL_UPSTREAM, {method: 'POST', body, redirect: 'manual', signal: AbortSignal.timeout(20000),
+      headers: {'Content-Type': 'application/json', 'Origin': ORIGIN,
+        'X-Forwarded-For': request.headers.get('CF-Connecting-IP') || '',
+        'User-Agent': request.headers.get('User-Agent') || ''}});
+    const data = await r.json();
+    // Доступ уже был: ссылку получает только владелец почты письмом, а не тот, кто ввёл адрес.
+    if (data.reissued) return json(r.status, {success: true, reissued: true});
+    return json(r.status, data);
+  } catch {
+    return json(502, {error: 'Сервис доступа временно недоступен, попробуйте через минуту или получите доступ в боте'});
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/_m/trial') return trial(request, url);
     if (url.pathname !== '/_m/e') return env.ASSETS.fetch(request);
     if (url.origin !== ORIGIN) return response(404);
     if (request.method !== 'POST') return response(405);
